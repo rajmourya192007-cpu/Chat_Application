@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="signup-box">
+    <h2>Create Account</h2>
+    <form method='POST'>
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Full Name" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <p>Already have an account? <a href="{% url "login" %}">Log in</a></p>
+</div>
+<style>
+    body{
+    background: black;
+    display: grid;
+    place-items: center;
+    font-family: Arial, sans-serif;
+}
+
+/* SIGNUP BOX */
+.signup-box{
+    background: #111;
+    padding: 30px;
+    width: 340px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    margin-top:250px;
+}
+
+/* TITLE */
+.signup-box h2{
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* INPUTS */
+.signup-box input{
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* BUTTON */
+.signup-box button{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: lightgreen;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.signup-box button:hover{
+    background: #7CFC90;
+}
+
+/* TEXT */
+.signup-box p{
+    margin-top: 15px;
+    color: #aaa;
+}
+
+.signup-box a{
+    color: lightgreen;
+    text-decoration: none;
+}
+
+</style>
+
+{% endblock %}

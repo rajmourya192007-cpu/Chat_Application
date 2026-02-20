@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="box">
+    <h1><b>Messages</b></h1>
+    <div class="card-container">
+        {% for user in users  %}
+        {% if not user == request.user %}
+        <div class="card">
+            <div class="card-content">
+                <h3>{{user.username}}</h3>
+                <a href="{% url "chat" user.username %}"><button>Chat</button></a>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+body{
+    background: black;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.box{    
+    border: 2px solid white;
+    border-radius: 16px;
+    padding: 30px;
+    width: 90%;
+    max-width: 1200px;
+    background: #111;
+    margin: 120px auto;
+}
+
+.box h1{
+    color: aliceblue;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.card-container{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 40px;
+}
+
+.card{
+    width: 250px;
+    background: wheat;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+    text-align: center;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+}
+
+.card-content{
+    padding: 15px;
+}
+
+.card-content h3{
+    margin-bottom: 10px;
+}
+
+.card-content button{
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: black;
+    color: white;
+    cursor: pointer;
+}
+
+.card-content button:hover{
+    background: lightgreen;
+    color: black;
+}
+</style>
+{% endblock %}

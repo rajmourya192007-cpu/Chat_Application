@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="login-box">
+    <h2>Login</h2>
+    <form method='post'>
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Log in</button>
+    </form>
+    <p>Don't have an account? <a href="{% url "register" %}">Sign up</a></p>
+</div>
+<style>body{
+    background: black;
+    display: grid;
+    place-items: center;
+    font-family: Arial, sans-serif;
+}
+
+/* LOGIN BOX */
+.login-box{
+    background: #111;
+    padding: 30px;
+    width: 320px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    margin-top:200px;
+}
+
+/* TITLE */
+.login-box h2{
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* INPUTS */
+.login-box input{
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* BUTTON */
+.login-box button{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: lightgreen;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-box button:hover{
+    background: #7CFC90;
+}
+
+/* TEXT */
+.login-box p{
+    margin-top: 15px;
+    color: #aaa;
+}
+
+.login-box a{
+    color: lightgreen;
+    text-decoration: none;
+}
+</style>
+{% endblock %}

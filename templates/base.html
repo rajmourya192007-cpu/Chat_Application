@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+</head>
+<body>
+    <nav class="nav">
+        <div class="left">
+            <h1>Chat App</h1>
+            <a href="{% url "home"%}"><b>Home</b></a>    
+        </div>
+        <div class="right"> 
+            <form action= "/searched/">
+            <b>Search </b><input type="search" placeholder="search here" name='query'>
+            </form>
+            {% if not user.is_authenticated %}
+            <button id="login"><b><a href="{% url "login" %}">Log in</a></b></button>
+            {% else %}
+            <button id="logout"><b><a href="{% url "logout" %}">Log out</a></b></button>
+            {% endif %}
+        </div>
+    </nav>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+body{
+    scroll-behavior: smooth;
+    background: black;
+}
+
+.nav{
+    background-color: #111;
+    height: 80px;
+    width: 99.0001%;
+    color: beige;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.left{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.right{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+
+.nav a{
+    color: aliceblue;
+    text-decoration: none;
+}
+
+.right input{
+    padding: 5px 8px;
+}
+
+#login{
+    background-color:lightgreen;
+    cursor: pointer;
+    height: 25px;
+    width:80px;
+}
+
+#login a {
+    color:black;
+}
+
+#logout{
+    background-color: lightcoral;
+    cursor: pointer;
+    height: 25px;
+    width:80px;
+}
+
+#logout a{
+    color:black;    
+}
+
+#login:hover{
+    background-color: #7CFC90;
+}
+
+#logout:hover{
+    background-color: rgb(251, 75, 75);
+}
+
+</style>
+{% block content %}{% endblock %}
+</body>
+</html>

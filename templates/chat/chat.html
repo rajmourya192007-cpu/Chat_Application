@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="chatBox">
+
+    <div class="chat-header">
+        {{ r.username }}
+    </div>
+
+    <div class="chat-body" id="chatBody">
+        {% for message in messages %}
+            {% if message.sender == request.user %}
+                <div class="message right">
+                    <span class="msg">{{ message.content }}</span>
+                    <small class="time">{{ message.timestem|date:"H:i" }}</small>
+                </div>
+            {% else %}
+                <div class="message left">
+                    <span class="msg">{{ message.content }}</span>
+                    <small class="time">{{ message.timestem|date:"H:i" }}</small>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <form class="chat-footer" method="POST" id = "chatForm">
+        {% csrf_token %}
+        <input type="text" name="msg" placeholder="Type a message">
+        <button type="submit">Send</button>
+    </form>
+</div>
+
+
+<style>
+    body{
+    background: black;
+    display: grid;
+    place-items: center;
+    font-family: Arial, sans-serif;
+}
+
+/* CHAT BOX */
+.chatBox{
+    margin-top: 120px;
+    width: 40%;
+    height: 550px;
+    background: #111;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+.chat-header{
+    padding: 15px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    border-bottom: 1px solid #333;
+}
+
+/* BODY */
+.chat-body{
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* MESSAGE */
+.message{
+    max-width: 60%;
+    padding: 6px 10px;
+    border-radius: 10px;
+    height:auto;
+}
+
+/* LEFT */
+.message.left{
+    background: wheat;
+    align-self: flex-start;
+}
+
+/* RIGHT */
+.message.right{
+    background: lightgreen;
+    align-self: flex-end;
+}
+
+/* MESSAGE TEXT */
+.msg{
+    font-size: 14px;
+    margin: 0;    
+    line-height: 1.2; 
+}
+
+/* TIME */
+.time{
+    font-size: 11px;
+    color: #555;
+    align-self: flex-end;
+    margin: 0;
+    margin-top: 2px; 
+}
+
+/* FOOTER */
+.chat-footer{
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border-top: 1px solid #333;
+}
+
+.chat-footer input{
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+}
+
+.chat-footer button{
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    background: lightgreen;
+}
+</style>
+
+<script>
+    const chatBody = document.getElementById("chatBody");
+
+    let isUserScrolling = false;
+    let lastMessageCount = chatBody.children.length;
+
+    // Detect if user scrolls up
+    chatBody.addEventListener("scroll", () => {
+        isUserScrolling =
+            chatBody.scrollTop + chatBody.clientHeight <
+            chatBody.scrollHeight - 20;
+    });
+
+    // Scroll to bottom
+    function scrollToBottom() {
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // Fetch new messages
+    function fetchMessages() {
+        fetch(window.location.href)
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, "text/html");
+                const newChatBody = doc.getElementById("chatBody");
+
+                if (newChatBody.children.length !== lastMessageCount) {
+                    chatBody.innerHTML = newChatBody.innerHTML;
+                    lastMessageCount = newChatBody.children.length;
+
+                    if (!isUserScrolling) {
+                        scrollToBottom();
+                    }
+                }
+            })
+            .catch(err => console.error("Chat update error:", err));
+    }
+
+    // Initial scroll to last message
+    window.onload = () => {
+        scrollToBottom();
+    };
+
+    // Refresh every 0.5 second
+    setInterval(fetchMessages, 500);
+</script>
+
+
+{% endblock %}
